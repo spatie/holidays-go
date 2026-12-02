@@ -1,0 +1,168 @@
+{
+    "2024": [
+        {
+            "name": "Nepali New Year",
+            "date": "2024-04-13",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "International Labor Day",
+            "date": "2024-05-01",
+            "type": "national",
+            "region": null
+        },
+        {
+            "name": "National Republic Day",
+            "date": "2024-05-28",
+            "type": "national",
+            "region": null
+        },
+        {
+            "name": "Constitution Day",
+            "date": "2024-09-19",
+            "type": "national",
+            "region": null
+        },
+        {
+            "name": "Ghatasthapana (Dashain)",
+            "date": "2024-10-03",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Fulpati (Dashain)",
+            "date": "2024-10-11",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Maha Nawami (Dashain)",
+            "date": "2024-10-12",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Maha Asthami (Dashain)",
+            "date": "2024-10-12",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Vijaya Dashami (Dashain)",
+            "date": "2024-10-13",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Ekadashi (Dashain)",
+            "date": "2024-10-14",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Laxmi Puja (Tihar)",
+            "date": "2024-11-01",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Govardhan Puja \/ Mha Puja (Tihar)",
+            "date": "2024-11-02",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Bhai Tika (Tihar)",
+            "date": "2024-11-03",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Chhat Parva",
+            "date": "2024-11-07",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Udhauli Parva",
+            "date": "2024-12-15",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Christmas",
+            "date": "2024-12-25",
+            "type": "national",
+            "region": null
+        },
+        {
+            "name": "Tamu Loshar",
+            "date": "2024-12-30",
+            "type": "religious",
+            "region": null
+        }
+    ],
+    "2025": [
+        {
+            "name": "Prithivi Jayanti",
+            "date": "2025-01-11",
+            "type": "national",
+            "region": null
+        },
+        {
+            "name": "Makar Sankranti",
+            "date": "2025-01-14",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Martyrs' Day",
+            "date": "2025-01-29",
+            "type": "national",
+            "region": null
+        },
+        {
+            "name": "Sonam Losar",
+            "date": "2025-01-30",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Democracy Day",
+            "date": "2025-02-19",
+            "type": "national",
+            "region": null
+        },
+        {
+            "name": "Maha Shivaratri",
+            "date": "2025-02-26",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Gyalpo Loshar",
+            "date": "2025-02-28",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "Holi \/ Fagu Purnima",
+            "date": "2025-03-13",
+            "type": "religious",
+            "region": null
+        },
+        {
+            "name": "International Labor Day",
+            "date": "2025-05-01",
+            "type": "national",
+            "region": null
+        },
+        {
+            "name": "Christmas",
+            "date": "2025-12-25",
+            "type": "national",
+            "region": null
+        }
+    ]
+}

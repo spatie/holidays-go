@@ -1,3 +1,9 @@
 # Changelog
 
-All notable changes will be documented here.
+## v0.1.0 - 2026-12-02
+
+- Initial Go port of Spatie Holidays, with all 105 PHP registry codes, regional calendars and translations.
+- Typed holidays, inclusive ranges, upcoming holidays, long-weekend groups and date-only JSON.
+- Replaceable country providers and immutable calendar configuration.
+- Pure Go country rules and embedded Chinese and Korean lunar data, without runtime PHP or ICU dependencies.
+- PHP parity fixtures covering 1,237 country, region and locale configurations from 1901 through 2100.
