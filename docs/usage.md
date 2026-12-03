@@ -3,7 +3,7 @@ title: Usage
 weight: 3
 ---
 
-You can get all holidays for a country in one call with `holidays.Get`. It returns a slice of `Holiday` values sorted by date.
+You can get all holidays for a country by using `holidays.Get`. It returns a slice of `Holiday` values.
 
 ```go
 import (
@@ -24,7 +24,7 @@ func showHolidays() error {
 }
 ```
 
-Pass a case-insensitive country code to `Get`. Configuration callbacks can set `Locale`, `Region`, `Types` and `Provider`. A custom `Provider` replaces the country code and receives the requested year. For example, a localized regional query needs no intermediate calendar:
+You can pass an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) code. Use a configuration callback to select a language or region:
 
 ```go
 func regionalHolidays() ([]holidays.Holiday, error) {
@@ -36,14 +36,15 @@ func regionalHolidays() ([]holidays.Holiday, error) {
 }
 ```
 
-Use `For` or `New` when you need a reusable calendar, a decorated provider or queries other than `Get`. Use `ForCurrentYear("be")` for the current local year. For Greece, use the ISO code `gr`. The EU abbreviation `el` remains supported as an alias.
-
-The short query snippets below belong inside your own function with a configured `calendar`. Check each returned error before using its result.
+Use `For` for a reusable calendar or `New` to pass your own `Provider`. Use `ForCurrentYear("be")` for the current year. For Greece, use the ISO code `gr`. The EU abbreviation `el` remains supported as an alias, and both codes are case-insensitive.
 
 `Holiday` supports JSON encoding:
 
 ```go
-encoded, err := json.Marshal(items[0])
+func holidayJSON(item holidays.Holiday) ([]byte, error) {
+	return json.Marshal(item)
+}
+
 // {"name":"Nieuwjaar","date":"2024-01-01","type":"national","region":null}
 ```
 
@@ -55,11 +56,11 @@ func holidaysForYear(year int) ([]holidays.Holiday, error) {
 }
 ```
 
-Years must be between 1 and 9999. Countries with lookup tables have narrower ranges and return `ErrUnsupportedYear` when they cannot calculate a year. `For` validates the code and Gregorian year, while `Get` calculates the country rules.
+Countries with lookup tables return `ErrUnsupportedYear` when they cannot calculate a year.
 
 ### Getting holidays between two dates
 
-`InRange` returns all holidays between two dates, inclusive. Dates are swappable. Shorthand strings expand to the first day of the first bound and the last day of the second bound before swapping, matching PHP.
+The `InRange` method returns all holidays between two dates, inclusive. Dates are swappable. You can also use shorthand formats for full years or year-months:
 
 ```go
 func holidayRange(calendar holidays.Calendar) ([]holidays.Holiday, error) {
@@ -67,15 +68,19 @@ func holidayRange(calendar holidays.Calendar) ([]holidays.Holiday, error) {
 }
 ```
 
-Use `Between(from, to)` for two `Date` values. Invalid dates return `ErrInvalidDate`, rather than normalizing February 30 or parsing natural-language strings.
+Use `Between(from, to)` for two `Date` values. Invalid dates return an error.
 
 ### Getting holidays in a specific language
 
 ```go
-items, err := calendar.Locale("fr").Get()
+func frenchHolidays() ([]holidays.Holiday, error) {
+	return holidays.Get("be", 2024, func(c *holidays.Config) {
+		c.Locale = "fr"
+	})
+}
 ```
 
-If no translation exists for the given locale or name, the original holiday name is returned. With no explicit locale, the country's default locale is used. `Locale` returns a copy and does not modify `calendar`.
+If no translation exists for the given locale, the original holiday names are returned.
 
 ### Regional holidays
 
@@ -96,7 +101,7 @@ func regionalHolidays() ([]holidays.Holiday, error) {
 }
 ```
 
-An invalid regional code returns `ErrInvalidRegion`. Calling `Region("")` restores the national calendar. Like PHP, countries without regional calendars ignore a region argument.
+An invalid regional code returns `ErrInvalidRegion`.
 
 Portugal uses municipal holidays. Its regions are the municipalities, identified by `PT-` followed by the DICO code published by the INE. For example, select `PT-1106` for Lisboa. All 308 municipalities are supported. These are municipal codes, not ISO 3166-2 district codes. Without a region, only national holidays are returned. Holidays applying to the whole autonomous region of Madeira or the Azores are not currently included.
 
@@ -114,15 +119,17 @@ func newYearsDay(calendar holidays.Calendar) (bool, error) {
 }
 ```
 
-The query uses the date's year, not the year initially selected on the calendar. Construct civil dates with `ParseDate`, `NewDate(year, time.January, 1)` or `DateFrom(timeValue)`. `DateFrom` keeps the year, month and day in the time's own location, then discards its time of day and timezone.
+Use `ParseDate` for a date string or `DateFrom` to get the date from a `time.Time`.
 
 ### Determining if today is a holiday
 
 ```go
-yes, err := calendar.IsTodayHoliday()
+func todayIsHoliday(calendar holidays.Calendar) (bool, error) {
+	return calendar.IsTodayHoliday()
+}
 ```
 
-Today and the current year use the local system clock. Use an explicit `Date` with `IsHoliday` or `UpcomingFrom` when your application controls the clock.
+Today uses the local system clock.
 
 ### Getting upcoming holidays
 
@@ -132,7 +139,7 @@ func upcoming(calendar holidays.Calendar, day holidays.Date) ([]holidays.Holiday
 }
 ```
 
-These methods include holidays on the starting date and continue into subsequent years. Separate holidays sharing a date remain separate. A country calculation error is returned immediately, rather than skipping unsupported years. Count must be positive. If there are not enough holidays before year 10000, the result is `ErrInsufficientHolidays`.
+This returns the next three holidays, including the starting date. Use `Upcoming(3)` to start from today.
 
 ### Getting long weekends
 
@@ -155,12 +162,14 @@ func showLongWeekends() error {
 }
 ```
 
-Like PHP, this groups neighboring holidays whose separation is at most the supplied minimum. A group needs at least two holidays and an inclusive span of at least that many days. It does not fill in Saturdays or Sundays and does not promise that every intervening day is a non-working day. The minimum must be positive.
+Pass the minimum number of days to `LongWeekends`. Like PHP, this groups neighboring holidays. It does not add ordinary Saturdays or Sundays to the result.
 
 ### Getting the name of a holiday
 
 ```go
-name, err := calendar.Name(day)
+func holidayName(calendar holidays.Calendar, day holidays.Date) (string, error) {
+	return calendar.Name(day)
+}
 ```
 
 Returns the first holiday's name when several share a date, or an empty string when there is no holiday.
@@ -168,9 +177,11 @@ Returns the first holiday's name when several share a date, or an empty string w
 ### Determining whether a country is supported
 
 ```go
-holidays.Has("be")      // true
-holidays.Has("unknown") // false
-holidays.Countries()    // sorted country codes, including el
+func supportedCountries() {
+	fmt.Println(holidays.Has("be"))      // true
+	fmt.Println(holidays.Has("unknown")) // false
+	fmt.Println(holidays.Countries())    // sorted country codes
+}
 ```
 
 ### Holiday types
@@ -183,15 +194,9 @@ func nationalAndObserved(calendar holidays.Calendar) ([]holidays.Holiday, error)
 }
 ```
 
-### Errors and concurrency
-
-Errors can be checked with `errors.Is`. The exported sentinels are `ErrInvalidCountry`, `ErrInvalidRegion`, `ErrUnsupportedYear`, `ErrInvalidDate`, `ErrInvalidCount` and `ErrInsufficientHolidays`. Custom provider errors propagate unchanged.
-
-Built-in calendars can be queried concurrently. `Locale` and `Region` return configured copies and results do not expose mutable shared slices. A custom provider is responsible for its own concurrency safety. Construct a calendar with `For` or `New` before querying it.
-
 ### Supported countries
 
-The registry matches the [PHP source](https://github.com/spatie/holidays/blob/0fd2962c755d433a698e2a1bec9b76f3e756ebc5/src/CountryRegistry.php). Country rule files live at the module root. Contributions adding or correcting countries are welcome.
+We support the countries listed by `holidays.Countries()`. If you want to add a country, please create a pull request. See [Adding a new country](adding-a-country.md) for a guide.
 
 Saudi Arabia (`sa`) supports 2020–2037 and returns statutory private-sector holidays under Article 24 of the Saudi Labor Law's implementing regulations. Eid dates follow Umm al-Qura. Eid al-Fitr leave begins the day after 29 Ramadan, which may be before 1 Shawwal. Public-sector and banking periods and employer-specific compensatory days are not included.
 
@@ -199,6 +204,4 @@ Taiwan (`tw`) follows the DGPA government-office calendar for 2020–2027, inclu
 
 Outside 2020–2027, Taiwan retains the PHP package's legacy calculation. It returns New Year's Day, Peace Memorial Day, Children's Day, National Day, the first three days of Lunar New Year, Dragon Boat Festival and Mid-Autumn Festival. Those years are incomplete official calendars.
 
-Nepal preserves PHP's published tables for 2024 and 2025. Other years return only International Labor Day and Christmas. Other lookup-backed countries return errors when their data runs out. Country support does not promise complete official coverage for every historical or future year.
-
-The port preserves PHP's country rules, including historical quirks. Mexico's variable dates retain the previous civil day produced by PHP's UTC-to-Mexico-City conversion at midnight. Turkmenistan chooses its Hijri year from January 1, without PHP's dependence on the wall-clock time of the calculation. See [testing](testing.md) for the pinned source and reproducible parity checks.
+Nepal has published tables for 2024 and 2025. Other years return only International Labor Day and Christmas. Country support does not promise complete official coverage for every historical or future year.

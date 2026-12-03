@@ -24,8 +24,4 @@ func showHolidays() error {
 }
 ```
 
-The Go port includes all 105 codes in the PHP registry, nine regional calendars, the PHP translations, typed holidays and date-range queries. Chinese and Korean lunar calculations use embedded ICU-derived data. PHP and ICU are not required at runtime.
-
-You can replace or extend a country by implementing a `Provider`. Built-in calendars are safe for concurrent reads and keep configuration local to each value.
-
-Start with [installation and setup](installation-and-setup.md), then read [usage](usage.md).
+See [supported countries](usage.md#supported-countries) for the available calendars.

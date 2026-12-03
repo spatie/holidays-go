@@ -40,9 +40,7 @@ This package requires Go 1.27 or newer. It has no runtime dependencies on PHP, I
 
 ## Supported countries
 
-We support the same 105 country codes as [spatie/holidays](https://github.com/spatie/holidays), including Greece's `el` alias and the four UK constituent calendars. Use `holidays.Countries()` to list them and `holidays.Has("be")` to check a code. Country codes are case-insensitive. Region codes are case-sensitive.
-
-Countries with regional holidays are Australia, Bosnia and Herzegovina, Brazil, France, Germany, Malaysia, Portugal, Spain and Switzerland. Portugal includes all 308 municipalities using `PT-` plus their DICO code, not ISO district codes.
+We support the countries listed by `holidays.Countries()`. If you want to add a country, please create a pull request. See [Adding a new country](#adding-a-new-country) for a guide.
 
 Saudi Arabia supports 2020–2037 and statutory private-sector holidays. Taiwan uses the DGPA government-office calendar for 2020–2027 and the PHP package's incomplete legacy calendar outside that range. Lookup-backed countries may support fewer years. See [supported countries and limitations](docs/usage.md#supported-countries).
 
@@ -58,7 +56,7 @@ func frenchHolidays() ([]holidays.Holiday, error) {
 }
 ```
 
-`Get` returns a date-sorted `[]holidays.Holiday`. Every holiday has a `Name`, date-only `Date`, `Type` and optional `Region`. Its callbacks can set `Locale`, `Region`, `Types` and a custom `Provider`. When `Provider` is set, the country code is ignored. Keep `For` or `New` for reusable calendars and other queries. Calendar configuration methods return copies, so configuring one calendar does not change another.
+`Get` returns a slice of `Holiday` values. Every holiday has a `Name`, `Date`, `Type` and optional `Region`. Use `For` for a reusable calendar or `New` to pass your own `Provider`.
 
 ```go
 func regionalHolidays() ([]holidays.Holiday, error) {
@@ -69,13 +67,13 @@ func regionalHolidays() ([]holidays.Holiday, error) {
 }
 ```
 
-See [usage](docs/usage.md) for inclusive ranges, translations, regional holidays, date queries, upcoming holidays, long weekends, JSON and error handling. The [website documentation](https://spatie.be/docs/holidays-go/v1/introduction) uses `main` as `v1`, independently of Go's `v0.1.x` release series.
+See [usage](docs/usage.md) for date ranges, translations, regional holidays and upcoming holidays. The documentation is also available [on our website](https://spatie.be/docs/holidays-go/v1/introduction).
 
 ## Adding a new country
 
 This is a community driven package. If you find any errors, please create a pull request with the fix, or at least open an issue.
 
-Implement `holidays.Provider` or pass a `holidays.ProviderFunc` to `holidays.New`. You can replace all country rules or decorate an existing calendar. Your provider is used by every query, including cross-year ranges and upcoming holidays. There is no mutable global registry.
+Implement `holidays.Provider` or pass a `holidays.ProviderFunc` to `holidays.New`.
 
 See [adding a new country](docs/adding-a-country.md) for custom calendars, regional and observed holidays, calendar systems, translations and tests.
 
