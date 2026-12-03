@@ -35,7 +35,7 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 You can install the package using Go modules:
 
 ```sh
-go get github.com/spatie/holidays-go@v0.1.0
+go get github.com/spatie/holidays-go@v0.1.1
 ```
 
 This package requires Go 1.27 or newer. It has no runtime dependencies on PHP, ICU, CGO or a web service.
@@ -97,6 +97,8 @@ See [adding a new country](docs/adding-a-country.md) for custom calendars, regio
 ## Testing
 
 ```sh
+go vet ./...
+go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
 go test -race ./...
 ```
 

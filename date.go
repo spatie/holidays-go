@@ -166,17 +166,14 @@ func (d Date) weekday() int         { return int(d.Weekday()) }
 func (d Date) month() int           { return int(d.Month()) }
 func (d Date) dayName() string      { return d.Weekday().String() }
 func (d Date) toDateString() string { return d.String() }
-func (d Date) format(pattern string) string {
-	return d.Time.Format(strings.NewReplacer("Y", "2006", "m", "01", "d", "02").Replace(pattern))
-}
-func (d Date) isSunday() bool            { return d.Weekday() == time.Sunday }
-func (d Date) isSaturday() bool          { return d.Weekday() == time.Saturday }
-func (d Date) isFriday() bool            { return d.Weekday() == time.Friday }
-func (d Date) isWeekend() bool           { return d.isSunday() || d.isSaturday() }
-func (d Date) isWeekday() bool           { return !d.isWeekend() }
-func (d Date) isMonday() bool            { return d.Weekday() == time.Monday }
-func (d Date) isTuesday() bool           { return d.Weekday() == time.Tuesday }
-func (d Date) isWednesday() bool         { return d.Weekday() == time.Wednesday }
+
+func (d Date) isSunday() bool   { return d.Weekday() == time.Sunday }
+func (d Date) isSaturday() bool { return d.Weekday() == time.Saturday }
+func (d Date) isFriday() bool   { return d.Weekday() == time.Friday }
+func (d Date) isWeekend() bool  { return d.isSunday() || d.isSaturday() }
+func (d Date) isWeekday() bool  { return !d.isWeekend() }
+func (d Date) isMonday() bool   { return d.Weekday() == time.Monday }
+
 func (d Date) isThursday() bool          { return d.Weekday() == time.Thursday }
 func (d Date) isLeapYear() bool          { y := d.Year(); return y%4 == 0 && (y%100 != 0 || y%400 == 0) }
 func (d Date) isSameDay(other Date) bool { return d.Equal(other) }
@@ -190,13 +187,9 @@ func (d Date) is(target string) bool {
 	}
 	return d.weekday() == weekdayNumber(target)
 }
-func (d Date) greaterThan(other Date) bool { return d.After(other) }
-func (d Date) lessThan(other Date) bool    { return d.Before(other) }
-func (d Date) isBefore(other Date) bool    { return d.Before(other) }
-func (d Date) isAfter(other Date) bool     { return d.After(other) }
-func (d Date) startOfWeek() Date           { return d.subDays((d.weekday() + 6) % 7) }
-func (d Date) endOfWeek() Date             { return d.startOfWeek().addDays(6) }
+
+func (d Date) startOfWeek() Date { return d.subDays((d.weekday() + 6) % 7) }
+func (d Date) endOfWeek() Date   { return d.startOfWeek().addDays(6) }
 func (d Date) firstOfMonth(target any) Date {
 	return ruleDate(d.Year(), d.month(), 1).subDay().next(target)
 }
-func (d Date) day(day int) Date { return ruleDate(d.Year(), d.month(), day) }

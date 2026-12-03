@@ -44,19 +44,9 @@ func (c ghanaRules) observedHolidays(year int) []Holiday {
 	}
 	return result
 }
-func (c ghanaRules) observed(date string, year int) Date {
-	var holiday Date
 
-	holiday = c.createDate("Y-m-d", fmt.Sprint(year, "-", date))
-	if (holiday).isWeekend() {
-		return (holiday).next("monday")
-	}
-	return holiday
-}
 func (c ghanaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Farmers Day", parseRuleDate(fmt.Sprint("first friday of December ", year)), National, ""),
 		makeHoliday("Good Friday", (easter).subDays(2), National, ""),
 		makeHoliday("Easter Monday", (easter).addDay(), National, "")}

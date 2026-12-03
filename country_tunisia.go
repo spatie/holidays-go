@@ -150,42 +150,7 @@ func (c tunisiaRules) islamicNewYearDates() dateTable {
 		2036: []string{"02-29"},
 		2037: []string{"02-17"}}
 }
-func (c tunisiaRules) ashuraDates() dateTable {
 
-	return dateTable{2005: []string{"02-19"},
-		2006: []string{"02-09"},
-		2007: []string{"01-29"},
-		2008: []string{"01-19"},
-		2009: []string{"12-27"},
-		2010: []string{"12-16"},
-		2011: []string{"12-06"},
-		2012: []string{"11-25"},
-		2013: []string{"11-15"},
-		2014: []string{"11-04"},
-		2015: []string{"10-24"},
-		2016: []string{"10-13"},
-		2017: []string{"10-02"},
-		2018: []string{"09-21"},
-		2019: []string{"09-10"},
-		2020: []string{"08-30"},
-		2021: []string{"08-19"},
-		2022: []string{"08-08"},
-		2023: []string{"07-28"},
-		2024: []string{"07-17"},
-		2025: []string{"07-07"},
-		2026: []string{"06-26"},
-		2027: []string{"06-15"},
-		2028: []string{"06-04"},
-		2029: []string{"05-24"},
-		2030: []string{"05-13"},
-		2031: []string{"05-02"},
-		2032: []string{"04-20"},
-		2033: []string{"04-10"},
-		2034: []string{"03-30"},
-		2035: []string{"03-19"},
-		2036: []string{"03-08"},
-		2037: []string{"02-25"}}
-}
 func (c tunisiaRules) prophetMuhammadBirthdayDates() dateTable {
 
 	return dateTable{2005: []string{"04-21"},

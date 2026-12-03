@@ -7,9 +7,7 @@ import (
 type panamaRules struct{ ruleContext }
 
 func (c panamaRules) allHolidays(year int) []Holiday {
-	var fixedHolidays []Holiday
-
-	fixedHolidays = []Holiday{makeHoliday("Año Nuevo", parseRuleDate(fmt.Sprint(year, "-01-01")), National, ""),
+	var fixedHolidays []Holiday = []Holiday{makeHoliday("Año Nuevo", parseRuleDate(fmt.Sprint(year, "-01-01")), National, ""),
 		makeHoliday("Día de los Mártires", parseRuleDate(fmt.Sprint(year, "-01-09")), National, ""),
 		makeHoliday("Día del Trabajador", parseRuleDate(fmt.Sprint(year, "-05-01")), National, ""),
 		makeHoliday("Separación de Panamá de Colombia", parseRuleDate(fmt.Sprint(year, "-11-03")), National, ""),
@@ -23,9 +21,7 @@ func (c panamaRules) allHolidays(year int) []Holiday {
 	return concat(fixedHolidays, c.variableHolidays(year), c.calculateBridgeDays(fixedHolidays))
 }
 func (c panamaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Carnaval (Día 1)", (easter).subDays(50), National, ""),
 		makeHoliday("Carnaval (Día 2)", (easter).subDays(49), National, ""),
 		makeHoliday("Carnaval (Día 3)", (easter).subDays(48), National, ""),

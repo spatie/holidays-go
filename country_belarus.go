@@ -19,8 +19,6 @@ func (c belarusRules) allHolidays(year int) []Holiday {
 		makeHoliday("Нараджэнне Хрыстова (каталіцкае Раство)", parseRuleDate(fmt.Sprint(year, "-12-25")), National, "")}, c.variableHolidays(year))
 }
 func (c belarusRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.orthodoxEaster(year)
+	var easter Date = c.orthodoxEaster(year)
 	return []Holiday{makeHoliday("Радаўніца", (easter).addDays(9), National, "")}
 }

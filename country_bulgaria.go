@@ -7,9 +7,7 @@ import (
 type bulgariaRules struct{ ruleContext }
 
 func (c bulgariaRules) allHolidays(year int) []Holiday {
-	var fixedHolidays []Holiday
-
-	fixedHolidays = c.fixedHolidays(year)
+	var fixedHolidays []Holiday = c.fixedHolidays(year)
 	return concat(fixedHolidays, c.substituteHolidays(fixedHolidays), c.variableHolidays(year))
 }
 func (c bulgariaRules) fixedHolidays(year int) []Holiday {
@@ -26,9 +24,7 @@ func (c bulgariaRules) fixedHolidays(year int) []Holiday {
 		makeHoliday("Вторият ден на Рождество Христово", parseRuleDate(fmt.Sprint(year, "-12-26")), National, "")}
 }
 func (c bulgariaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.orthodoxEaster(year)
+	var easter Date = c.orthodoxEaster(year)
 	return []Holiday{makeHoliday("Разпети петък", (easter).subDays(2), National, ""),
 		makeHoliday("Велика събота", (easter).subDay(), National, ""),
 		makeHoliday("Великден", easter, National, ""),

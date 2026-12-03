@@ -32,9 +32,7 @@ func (c unitedStatesRules) variableHolidays(year int) []Holiday {
 		makeHoliday("Thanksgiving", parseRuleDate(fmt.Sprint("fourth thursday of November ", year)), National, "")}
 }
 func (c unitedStatesRules) observed(dateString string) Date {
-	var date Date
-
-	date = parseRuleDate(dateString)
+	var date Date = parseRuleDate(dateString)
 	return func() Date {
 		switch (date).weekday() {
 		case 6:

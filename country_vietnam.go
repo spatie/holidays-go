@@ -22,9 +22,7 @@ func (c vietnamRules) getHungKingsFestival(year int) []Holiday {
 	return []Holiday{makeHoliday("Ngày Giỗ Tổ Hùng Vương", c.chineseToGregorianDate("03-10", year), National, "")}
 }
 func (c vietnamRules) getLunarNewYearHoliday(year int) []Holiday {
-	var firstOfJanInChineseCalendar Date
-
-	firstOfJanInChineseCalendar = c.chineseToGregorianDate("01-01", year)
+	var firstOfJanInChineseCalendar Date = c.chineseToGregorianDate("01-01", year)
 	return []Holiday{makeHoliday("Ngày Hai Mươi Chín Tết", (firstOfJanInChineseCalendar).subDays(2), National, ""),
 		makeHoliday("Ngày Ba Mươi Tết", (firstOfJanInChineseCalendar).subDay(), National, ""),
 		makeHoliday("Mùng Một Tết Âm Lịch", firstOfJanInChineseCalendar, National, ""),

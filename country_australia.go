@@ -92,9 +92,7 @@ func (c australiaRules) fridayBeforeAflGrandFinal(year int) Date {
 	}()
 }
 func (c australiaRules) sovereignBirthdayKey(year int) string {
-	var changeYear int
-
-	changeYear = func() int {
+	var changeYear int = func() int {
 		if c.region == "wa" {
 			return 2022
 		}

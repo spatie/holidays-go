@@ -20,9 +20,7 @@ func (c haitiRules) allHolidays(year int) []Holiday {
 		makeHoliday("Noël", parseRuleDate(fmt.Sprint(year, "-12-25")), National, "")}, c.variableHolidays(year))
 }
 func (c haitiRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Carnaval/Mardi Gras", (easter).subDays(47), National, ""),
 		makeHoliday("Vendredi saint", (easter).subDays(2), National, "")}
 }

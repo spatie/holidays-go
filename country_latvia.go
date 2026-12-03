@@ -20,9 +20,7 @@ func (c latviaRules) allHolidays(year int) []Holiday {
 		makeHoliday("Vecgada vakars", parseRuleDate(fmt.Sprint(year, "-12-31")), National, "")}, c.variableHolidays(year), c.observedHolidays(year))
 }
 func (c latviaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Lielā Piektdiena", (easter).subDays(2), National, ""),
 		makeHoliday("Pirmās Lieldienas", easter, National, ""),
 		makeHoliday("Otrās Lieldienas", (easter).addDay(), National, "")}

@@ -22,23 +22,17 @@ func (c koreaRules) variableHolidays(year int) []Holiday {
 	return concat(c.getLunarNewYearHoliday(year), c.getLunarBuddhasBirthday(year), c.getLunarChuseok(year))
 }
 func (c koreaRules) getLunarNewYearHoliday(year int) []Holiday {
-	var firstOfJanInChineseCalendar Date
-
-	firstOfJanInChineseCalendar = c.chineseToGregorianDate("01-01", year)
+	var firstOfJanInChineseCalendar Date = c.chineseToGregorianDate("01-01", year)
 	return []Holiday{makeHoliday("설날 연휴 1", (firstOfJanInChineseCalendar).subDay(), National, ""),
 		makeHoliday("설날", firstOfJanInChineseCalendar, National, ""),
 		makeHoliday("설날 연휴 2", (firstOfJanInChineseCalendar).addDay(), National, "")}
 }
 func (c koreaRules) getLunarBuddhasBirthday(year int) []Holiday {
-	var BuddhasBirthdayInChineseCalendar Date
-
-	BuddhasBirthdayInChineseCalendar = c.chineseToGregorianDate("04-08", year)
+	var BuddhasBirthdayInChineseCalendar Date = c.chineseToGregorianDate("04-08", year)
 	return []Holiday{makeHoliday("부처님 오신날", BuddhasBirthdayInChineseCalendar, National, "")}
 }
 func (c koreaRules) getLunarChuseok(year int) []Holiday {
-	var chuseokInChineseCalendar Date
-
-	chuseokInChineseCalendar = c.chineseToGregorianDate("08-15", year)
+	var chuseokInChineseCalendar Date = c.chineseToGregorianDate("08-15", year)
 	return []Holiday{makeHoliday("추석 연휴 1", (chuseokInChineseCalendar).subDay(), National, ""),
 		makeHoliday("추석", chuseokInChineseCalendar, National, ""),
 		makeHoliday("추석 연휴 2", (chuseokInChineseCalendar).addDay(), National, "")}

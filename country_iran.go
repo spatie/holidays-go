@@ -16,6 +16,6 @@ func (c iranRules) allHolidays(year int) []Holiday {
 		makeHoliday("چهارمین روز نوروز", parseRuleDate(fmt.Sprint(year, "-03-23")), National, ""),
 		makeHoliday("روز جمهوری اسلامی", parseRuleDate(fmt.Sprint(year, "-03-31")), National, ""),
 		makeHoliday("سیزده بدر", parseRuleDate(fmt.Sprint(year, "-04-01")), National, ""),
-		makeHoliday("رحلت روح‌الله خمینی", parseRuleDate(fmt.Sprint(year, "-06-03")), National, ""),
+		makeHoliday("رحلت روح\u200cالله خمینی", parseRuleDate(fmt.Sprint(year, "-06-03")), National, ""),
 		makeHoliday("قیام ۱۵ خرداد", parseRuleDate(fmt.Sprint(year, "-06-04")), National, "")}
 }

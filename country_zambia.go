@@ -22,9 +22,7 @@ func (c zambiaRules) allHolidays(year int) []Holiday {
 		makeHoliday("Christmas Day", parseRuleDate(fmt.Sprint(year, "-12-25")), National, "")}, c.variableHolidays(year))
 }
 func (c zambiaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Good Friday", (easter).subDays(2), National, ""),
 		makeHoliday("Easter Monday", (easter).addDay(), National, "")}
 }

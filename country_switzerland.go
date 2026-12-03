@@ -6,34 +6,6 @@ import (
 
 type switzerlandRules struct{ ruleContext }
 
-var switzerlandREGIONS = []string{"ch-ag",
-	"ch-ar",
-	"ch-ai",
-	"ch-bl",
-	"ch-bs",
-	"ch-be",
-	"ch-fr",
-	"ch-fr-c",
-	"ch-fr-r",
-	"ch-ge",
-	"ch-gl",
-	"ch-gr",
-	"ch-ju",
-	"ch-lu",
-	"ch-ne",
-	"ch-nw",
-	"ch-ow",
-	"ch-sh",
-	"ch-sz",
-	"ch-so",
-	"ch-sg",
-	"ch-ti",
-	"ch-tg",
-	"ch-ur",
-	"ch-vd",
-	"ch-vs",
-	"ch-zg",
-	"ch-zh"}
 var switzerlandNEW_YEARS_DAY = "Neujahr"
 var switzerlandNEW_YEARS_NEXT_DAY = "Neujahrs nächster tag"
 var switzerlandBERCHTOLDS_DAY = "Berchtoldstag"
@@ -291,9 +263,7 @@ func (c switzerlandRules) allHolidays(year int) []Holiday {
 		makeHoliday(switzerlandSAINT_STEPHENS_DAY, parseRuleDate(fmt.Sprint(year, "-12-26")), National, "")}, c.variableHolidays(year))
 }
 func (c switzerlandRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday(switzerlandGOOD_FRIDAY, (easter).subDays(2), National, ""),
 		makeHoliday(switzerlandEASTER_MONDAY, (easter).addDay(), National, ""),
 		makeHoliday(switzerlandASCENSION_DAY, (easter).addDays(39), National, ""),

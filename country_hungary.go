@@ -18,9 +18,7 @@ func (c hungaryRules) allHolidays(year int) []Holiday {
 		makeHoliday("Karácsony másnapja", parseRuleDate(fmt.Sprint(year, "-12-26")), National, "")}, c.variableHolidays(year))
 }
 func (c hungaryRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Nagypéntek", (easter).subDays(2), National, ""),
 		makeHoliday("Húsvéthétfő", (easter).addDay(), National, ""),
 		makeHoliday("Pünkösdhétfő", (easter).addDays(50), National, "")}

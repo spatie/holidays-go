@@ -33,9 +33,7 @@ func (c slovakiaRules) allHolidays(year int) []Holiday {
 	return holidays
 }
 func (c slovakiaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Veľkonočný pondelok", (easter).addDay(), National, ""),
 		makeHoliday("Veľký piatok", (easter).subDays(2), National, "")}
 }

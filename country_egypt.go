@@ -233,9 +233,7 @@ func (c egyptRules) allHolidays(year int) []Holiday {
 		makeHoliday("December Solstice", parseRuleDate(fmt.Sprint(year, "-12-21")), National, "")}, c.fixedHolidays(year), c.variableHolidays(year), c.islamicHolidays(year))
 }
 func (c egyptRules) variableHolidays(year int) []Holiday {
-	var orthodoxEaster Date
-
-	orthodoxEaster = c.orthodoxEaster(year)
+	var orthodoxEaster Date = c.orthodoxEaster(year)
 	return []Holiday{makeHoliday("Coptic Good Friday", (orthodoxEaster).subDays(2), National, ""),
 		makeHoliday("Coptic Holy Saturday", (orthodoxEaster).subDays(1), National, ""),
 		makeHoliday("Coptic Easter Sunday", orthodoxEaster, National, "")}

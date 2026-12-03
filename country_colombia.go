@@ -39,9 +39,7 @@ func (c colombiaRules) variableHolidays(year int) []Holiday {
 	return holidays
 }
 func (c colombiaRules) emilianiHoliday(year int, month int, day int) Date {
-	var dateObj Date
-
-	dateObj = ruleDate(year, month, day)
+	var dateObj Date = ruleDate(year, month, day)
 	if (dateObj).is("Monday") {
 		return dateObj
 	}

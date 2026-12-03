@@ -15,9 +15,7 @@ func (c norwayRules) allHolidays(year int) []Holiday {
 		makeHoliday("Andre juledag", parseRuleDate(fmt.Sprint(year, "-12-26")), National, "")}, c.variableHolidays(year))
 }
 func (c norwayRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Skjærtorsdag", (easter).subDays(3), National, ""),
 		makeHoliday("Langfredag", (easter).subDays(2), National, ""),
 		makeHoliday("Første påskedag", easter, National, ""),

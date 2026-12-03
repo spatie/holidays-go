@@ -19,9 +19,7 @@ func (c austriaRules) allHolidays(year int) []Holiday {
 		makeHoliday("Stefanitag", parseRuleDate(fmt.Sprint(year, "-12-26")), National, "")}, c.variableHolidays(year))
 }
 func (c austriaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Ostermontag", (easter).addDay(), National, ""),
 		makeHoliday("Christi Himmelfahrt", (easter).addDays(39), National, ""),
 		makeHoliday("Pfingstmontag", (easter).addDays(50), National, ""),

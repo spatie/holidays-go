@@ -30,9 +30,7 @@ func (c japanRules) allHolidays(year int) []Holiday {
 	return concat(holidays, c.additionalHolidays(holidays))
 }
 func (c japanRules) equinox(year int, month int, base float64) Date {
-	var day int
-
-	day = int(math.Floor(((base + (0.242194 * float64((year - 1980)))) - math.Floor((float64((year - 1980)) / float64(4))))))
+	var day int = int(math.Floor(((base + (0.242194 * float64((year - 1980)))) - math.Floor((float64((year - 1980)) / float64(4))))))
 	return parseRuleDate(fmt.Sprintf("%d-%02d-%02d", year, month, day))
 }
 func (c japanRules) emperorsBirthday(year int) []Holiday {

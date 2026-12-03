@@ -27,27 +27,7 @@ func (c maldivesRules) eidAlFitrDates() dateTable {
 		2036: []string{"11-20"},
 		2037: []string{"11-09"}}
 }
-func (c maldivesRules) arafatDates() dateTable {
 
-	return dateTable{2020: []string{"07-30"},
-		2021: []string{"07-19"},
-		2022: []string{"07-09"},
-		2023: []string{"06-27"},
-		2024: []string{"06-16"},
-		2025: []string{"06-06"},
-		2026: []string{"05-26"},
-		2027: []string{"05-16"},
-		2028: []string{"05-05"},
-		2029: []string{"04-24"},
-		2030: []string{"04-13"},
-		2031: []string{"04-02"},
-		2032: []string{"03-21"},
-		2033: []string{"03-11"},
-		2034: []string{"03-01"},
-		2035: []string{"02-18"},
-		2036: []string{"02-07"},
-		2037: []string{"01-26"}}
-}
 func (c maldivesRules) eidAlAdhaDates() dateTable {
 
 	return dateTable{2020: []string{"07-31"},
@@ -69,69 +49,7 @@ func (c maldivesRules) eidAlAdhaDates() dateTable {
 		2036: []string{"02-08"},
 		2037: []string{"01-27"}}
 }
-func (c maldivesRules) islamicNewYearDates() dateTable {
 
-	return dateTable{2020: []string{"08-20"},
-		2021: []string{"08-09"},
-		2022: []string{"07-30"},
-		2023: []string{"07-19"},
-		2024: []string{"07-08"},
-		2025: []string{"06-06"},
-		2026: []string{"06-17"},
-		2027: []string{"06-07"},
-		2028: []string{"05-26"},
-		2029: []string{"05-15"},
-		2030: []string{"05-05"},
-		2031: []string{"04-24"},
-		2032: []string{"04-12"},
-		2033: []string{"04-01"},
-		2034: []string{"03-22"},
-		2035: []string{"03-12"},
-		2036: []string{"02-29"},
-		2037: []string{"02-17"}}
-}
-func (c maldivesRules) ashuraDates() dateTable {
-
-	return dateTable{2020: []string{"08-30"},
-		2021: []string{"08-19"},
-		2022: []string{"08-08"},
-		2023: []string{"07-28"},
-		2024: []string{"07-17"},
-		2025: []string{"07-07"},
-		2026: []string{"06-26"},
-		2027: []string{"06-15"},
-		2028: []string{"06-04"},
-		2029: []string{"05-24"},
-		2030: []string{"05-13"},
-		2031: []string{"05-02"},
-		2032: []string{"04-20"},
-		2033: []string{"04-10"},
-		2034: []string{"03-30"},
-		2035: []string{"03-19"},
-		2036: []string{"03-08"},
-		2037: []string{"02-25"}}
-}
-func (c maldivesRules) prophetMuhammadBirthdayDates() dateTable {
-
-	return dateTable{2020: []string{"10-29"},
-		2021: []string{"10-21"},
-		2022: []string{"10-08"},
-		2023: []string{"09-28"},
-		2024: []string{"09-16"},
-		2025: []string{"09-06"},
-		2026: []string{"08-26"},
-		2027: []string{"08-15"},
-		2028: []string{"08-04"},
-		2029: []string{"07-25"},
-		2030: []string{"07-14"},
-		2031: []string{"07-03"},
-		2032: []string{"06-21"},
-		2033: []string{"06-10"},
-		2034: []string{"05-31"},
-		2035: []string{"05-21"},
-		2036: []string{"05-09"},
-		2037: []string{"04-29"}}
-}
 func (c maldivesRules) allHolidays(year int) []Holiday {
 	var holidays []Holiday
 

@@ -1035,9 +1035,7 @@ var indiaguruNanakHolidays = dateTable{1970: []string{"11-13"},
 	2037: []string{"11-22"}}
 
 func (c indiaRules) allHolidays(year int) []Holiday {
-	var religiousHolidays []Holiday
-
-	religiousHolidays = []Holiday{makeHoliday("Holi", parseRuleDate(fmt.Sprint(fmt.Sprint(year, "-"), tableValue(indiaholiHolidays, year))), Religious, ""),
+	var religiousHolidays []Holiday = []Holiday{makeHoliday("Holi", parseRuleDate(fmt.Sprint(fmt.Sprint(year, "-"), tableValue(indiaholiHolidays, year))), Religious, ""),
 		makeHoliday("Good Friday", parseRuleDate(fmt.Sprint(fmt.Sprint(year, "-"), tableValue(indiagoodFridayHolidays, year))), Religious, ""),
 		makeHoliday("Rama Navami", parseRuleDate(fmt.Sprint(fmt.Sprint(year, "-"), tableValue(indiaramanavamiHolidays, year))), Religious, ""),
 		makeHoliday("Mahavir Jayanti", parseRuleDate(fmt.Sprint(fmt.Sprint(year, "-"), tableValue(indiamahavirJayantiHolidays, year))), Religious, ""),

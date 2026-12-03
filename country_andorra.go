@@ -20,9 +20,7 @@ func (c andorraRules) allHolidays(year int) []Holiday {
 		makeHoliday("Sant Esteve", parseRuleDate(fmt.Sprint(year, "-12-26")), National, "")}, c.variableHolidays(year))
 }
 func (c andorraRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Divendres Sant", (easter).subDays(2), National, ""),
 		makeHoliday("Dilluns de Pasqua", (easter).addDay(), National, ""),
 		makeHoliday("Dilluns de Pentecosta", (easter).addDays(50), National, "")}

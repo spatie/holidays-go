@@ -20,9 +20,7 @@ func (c portugalRules) allHolidays(year int) []Holiday {
 		makeHoliday("Natal", parseRuleDate(fmt.Sprint(year, "-12-25")), National, "")}, c.variableHolidays(year), c.regionHolidays(year))
 }
 func (c portugalRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Páscoa", easter, National, ""),
 		makeHoliday("Sexta-feira Santa", (easter).subDays(2), National, ""),
 		makeHoliday("Corpo de Deus", (easter).addDays(60), National, "")}
@@ -155,28 +153,7 @@ func (c portugalRules) getSaoMartinhoHoliday(year int) Holiday {
 
 	return makeHoliday("São Martinho", parseRuleDate(fmt.Sprint(year, "-11-11")), Regional, c.region)
 }
-func (c portugalRules) getAveiroRegions() []string {
 
-	return []string{"PT-0101",
-		"PT-0102",
-		"PT-0103",
-		"PT-0104",
-		"PT-0105",
-		"PT-0106",
-		"PT-0107",
-		"PT-0108",
-		"PT-0109",
-		"PT-0110",
-		"PT-0111",
-		"PT-0112",
-		"PT-0113",
-		"PT-0114",
-		"PT-0115",
-		"PT-0116",
-		"PT-0117",
-		"PT-0118",
-		"PT-0119"}
-}
 func (c portugalRules) getAveiroHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -224,23 +201,7 @@ func (c portugalRules) getAveiroHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getBejaRegions() []string {
 
-	return []string{"PT-0201",
-		"PT-0202",
-		"PT-0203",
-		"PT-0204",
-		"PT-0205",
-		"PT-0206",
-		"PT-0207",
-		"PT-0208",
-		"PT-0209",
-		"PT-0210",
-		"PT-0211",
-		"PT-0212",
-		"PT-0213",
-		"PT-0214"}
-}
 func (c portugalRules) getBejaHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -278,23 +239,7 @@ func (c portugalRules) getBejaHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getBragaRegions() []string {
 
-	return []string{"PT-0301",
-		"PT-0302",
-		"PT-0303",
-		"PT-0304",
-		"PT-0305",
-		"PT-0306",
-		"PT-0307",
-		"PT-0308",
-		"PT-0309",
-		"PT-0310",
-		"PT-0311",
-		"PT-0312",
-		"PT-0313",
-		"PT-0314"}
-}
 func (c portugalRules) getBragaHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -332,21 +277,7 @@ func (c portugalRules) getBragaHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getBragancaRegions() []string {
 
-	return []string{"PT-0401",
-		"PT-0402",
-		"PT-0403",
-		"PT-0404",
-		"PT-0405",
-		"PT-0406",
-		"PT-0407",
-		"PT-0408",
-		"PT-0409",
-		"PT-0410",
-		"PT-0411",
-		"PT-0412"}
-}
 func (c portugalRules) getBragancaHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -380,20 +311,7 @@ func (c portugalRules) getBragancaHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getCasteloBrancoRegions() []string {
 
-	return []string{"PT-0501",
-		"PT-0502",
-		"PT-0503",
-		"PT-0504",
-		"PT-0505",
-		"PT-0506",
-		"PT-0507",
-		"PT-0508",
-		"PT-0509",
-		"PT-0510",
-		"PT-0511"}
-}
 func (c portugalRules) getCasteloBrancoHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -425,26 +343,7 @@ func (c portugalRules) getCasteloBrancoHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getCoimbraRegions() []string {
 
-	return []string{"PT-0601",
-		"PT-0602",
-		"PT-0603",
-		"PT-0604",
-		"PT-0605",
-		"PT-0606",
-		"PT-0607",
-		"PT-0608",
-		"PT-0609",
-		"PT-0610",
-		"PT-0611",
-		"PT-0612",
-		"PT-0613",
-		"PT-0614",
-		"PT-0615",
-		"PT-0616",
-		"PT-0617"}
-}
 func (c portugalRules) getCoimbraHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -488,23 +387,7 @@ func (c portugalRules) getCoimbraHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getEvoraRegions() []string {
 
-	return []string{"PT-0701",
-		"PT-0702",
-		"PT-0703",
-		"PT-0704",
-		"PT-0705",
-		"PT-0706",
-		"PT-0707",
-		"PT-0708",
-		"PT-0709",
-		"PT-0710",
-		"PT-0711",
-		"PT-0712",
-		"PT-0713",
-		"PT-0714"}
-}
 func (c portugalRules) getEvoraHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -542,25 +425,7 @@ func (c portugalRules) getEvoraHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getFaroRegions() []string {
 
-	return []string{"PT-0801",
-		"PT-0802",
-		"PT-0803",
-		"PT-0804",
-		"PT-0805",
-		"PT-0806",
-		"PT-0807",
-		"PT-0808",
-		"PT-0809",
-		"PT-0810",
-		"PT-0811",
-		"PT-0812",
-		"PT-0813",
-		"PT-0814",
-		"PT-0815",
-		"PT-0816"}
-}
 func (c portugalRules) getFaroHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -602,23 +467,7 @@ func (c portugalRules) getFaroHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getGuardaRegions() []string {
 
-	return []string{"PT-0901",
-		"PT-0902",
-		"PT-0903",
-		"PT-0904",
-		"PT-0905",
-		"PT-0906",
-		"PT-0907",
-		"PT-0908",
-		"PT-0909",
-		"PT-0910",
-		"PT-0911",
-		"PT-0912",
-		"PT-0913",
-		"PT-0914"}
-}
 func (c portugalRules) getGuardaHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -656,25 +505,7 @@ func (c portugalRules) getGuardaHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getLeiriaRegions() []string {
 
-	return []string{"PT-1001",
-		"PT-1002",
-		"PT-1003",
-		"PT-1004",
-		"PT-1005",
-		"PT-1006",
-		"PT-1007",
-		"PT-1008",
-		"PT-1009",
-		"PT-1010",
-		"PT-1011",
-		"PT-1012",
-		"PT-1013",
-		"PT-1014",
-		"PT-1015",
-		"PT-1016"}
-}
 func (c portugalRules) getLeiriaHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -716,25 +547,7 @@ func (c portugalRules) getLeiriaHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getLisboaRegions() []string {
 
-	return []string{"PT-1101",
-		"PT-1102",
-		"PT-1103",
-		"PT-1104",
-		"PT-1105",
-		"PT-1106",
-		"PT-1107",
-		"PT-1108",
-		"PT-1109",
-		"PT-1110",
-		"PT-1111",
-		"PT-1112",
-		"PT-1113",
-		"PT-1114",
-		"PT-1115",
-		"PT-1116"}
-}
 func (c portugalRules) getLisboaHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -776,24 +589,7 @@ func (c portugalRules) getLisboaHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getPortalegreRegions() []string {
 
-	return []string{"PT-1201",
-		"PT-1202",
-		"PT-1203",
-		"PT-1204",
-		"PT-1205",
-		"PT-1206",
-		"PT-1207",
-		"PT-1208",
-		"PT-1209",
-		"PT-1210",
-		"PT-1211",
-		"PT-1212",
-		"PT-1213",
-		"PT-1214",
-		"PT-1215"}
-}
 func (c portugalRules) getPortalegreHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -833,27 +629,7 @@ func (c portugalRules) getPortalegreHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getPortoRegions() []string {
 
-	return []string{"PT-1301",
-		"PT-1302",
-		"PT-1303",
-		"PT-1304",
-		"PT-1305",
-		"PT-1306",
-		"PT-1307",
-		"PT-1308",
-		"PT-1309",
-		"PT-1310",
-		"PT-1311",
-		"PT-1312",
-		"PT-1313",
-		"PT-1314",
-		"PT-1315",
-		"PT-1316",
-		"PT-1317",
-		"PT-1318"}
-}
 func (c portugalRules) getPortoHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -899,30 +675,7 @@ func (c portugalRules) getPortoHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getSantaremRegions() []string {
 
-	return []string{"PT-1401",
-		"PT-1402",
-		"PT-1403",
-		"PT-1404",
-		"PT-1405",
-		"PT-1406",
-		"PT-1407",
-		"PT-1408",
-		"PT-1409",
-		"PT-1410",
-		"PT-1411",
-		"PT-1412",
-		"PT-1413",
-		"PT-1414",
-		"PT-1415",
-		"PT-1416",
-		"PT-1417",
-		"PT-1418",
-		"PT-1419",
-		"PT-1420",
-		"PT-1421"}
-}
 func (c portugalRules) getSantaremHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -974,22 +727,7 @@ func (c portugalRules) getSantaremHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getSetubalRegions() []string {
 
-	return []string{"PT-1501",
-		"PT-1502",
-		"PT-1503",
-		"PT-1504",
-		"PT-1505",
-		"PT-1506",
-		"PT-1507",
-		"PT-1508",
-		"PT-1509",
-		"PT-1510",
-		"PT-1511",
-		"PT-1512",
-		"PT-1513"}
-}
 func (c portugalRules) getSetubalHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -1025,19 +763,7 @@ func (c portugalRules) getSetubalHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getVianaDoCasteloRegions() []string {
 
-	return []string{"PT-1601",
-		"PT-1602",
-		"PT-1603",
-		"PT-1604",
-		"PT-1605",
-		"PT-1606",
-		"PT-1607",
-		"PT-1608",
-		"PT-1609",
-		"PT-1610"}
-}
 func (c portugalRules) getVianaDoCasteloHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -1072,23 +798,7 @@ func (c portugalRules) getVianaDoCasteloHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getVilaRealRegions() []string {
 
-	return []string{"PT-1701",
-		"PT-1702",
-		"PT-1703",
-		"PT-1704",
-		"PT-1705",
-		"PT-1706",
-		"PT-1707",
-		"PT-1708",
-		"PT-1709",
-		"PT-1710",
-		"PT-1711",
-		"PT-1712",
-		"PT-1713",
-		"PT-1714"}
-}
 func (c portugalRules) getVilaRealHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -1126,33 +836,7 @@ func (c portugalRules) getVilaRealHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getViseuRegions() []string {
 
-	return []string{"PT-1801",
-		"PT-1802",
-		"PT-1803",
-		"PT-1804",
-		"PT-1805",
-		"PT-1806",
-		"PT-1807",
-		"PT-1808",
-		"PT-1809",
-		"PT-1810",
-		"PT-1811",
-		"PT-1812",
-		"PT-1813",
-		"PT-1814",
-		"PT-1815",
-		"PT-1816",
-		"PT-1817",
-		"PT-1818",
-		"PT-1819",
-		"PT-1820",
-		"PT-1821",
-		"PT-1822",
-		"PT-1823",
-		"PT-1824"}
-}
 func (c portugalRules) getViseuHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -1210,20 +894,7 @@ func (c portugalRules) getViseuHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getMadeiraRegions() []string {
 
-	return []string{"PT-3101",
-		"PT-3102",
-		"PT-3103",
-		"PT-3104",
-		"PT-3105",
-		"PT-3106",
-		"PT-3107",
-		"PT-3108",
-		"PT-3109",
-		"PT-3110",
-		"PT-3201"}
-}
 func (c portugalRules) getMadeiraHolidays(year int) []Holiday {
 
 	return func() []Holiday {
@@ -1255,28 +926,7 @@ func (c portugalRules) getMadeiraHolidays(year int) []Holiday {
 		}
 	}()
 }
-func (c portugalRules) getAcoresRegions() []string {
 
-	return []string{"PT-4101",
-		"PT-4201",
-		"PT-4202",
-		"PT-4203",
-		"PT-4204",
-		"PT-4205",
-		"PT-4206",
-		"PT-4301",
-		"PT-4302",
-		"PT-4401",
-		"PT-4501",
-		"PT-4502",
-		"PT-4601",
-		"PT-4602",
-		"PT-4603",
-		"PT-4701",
-		"PT-4801",
-		"PT-4802",
-		"PT-4901"}
-}
 func (c portugalRules) getAcoresHolidays(year int) []Holiday {
 
 	return func() []Holiday {

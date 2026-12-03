@@ -23,9 +23,7 @@ func (c montenegroRules) allHolidays(year int) []Holiday {
 		makeHoliday("Njegošev dan - drugi dan", parseRuleDate(fmt.Sprint(year, "-11-14")), National, "")}, c.variableHolidays(year))
 }
 func (c montenegroRules) variableHolidays(year int) []Holiday {
-	var orthodoxEaster Date
-
-	orthodoxEaster = c.orthodoxEaster(year)
+	var orthodoxEaster Date = c.orthodoxEaster(year)
 	return []Holiday{makeHoliday("Vaskrs", orthodoxEaster, National, ""),
 		makeHoliday("Vaskršnji ponedjeljak", (orthodoxEaster).addDay(), National, ""),
 		makeHoliday("Veliki petak", (orthodoxEaster).subDays(2), National, "")}

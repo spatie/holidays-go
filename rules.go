@@ -25,12 +25,12 @@ type ruleFailure struct{ err error }
 
 func (p builtinProvider) Holidays(year int) (items []Holiday, err error) {
 	defer func() {
-		if failure := recover(); failure != nil {
-			if failure, ok := failure.(ruleFailure); ok {
+		if recovered := recover(); recovered != nil {
+			if failure, ok := recovered.(ruleFailure); ok {
 				items = nil
 				err = fmt.Errorf("holidays: %s %d: %w", p.code, year, failure.err)
 			} else {
-				panic(failure)
+				panic(recovered)
 			}
 		}
 	}()
@@ -157,9 +157,7 @@ func multiDay(table dateTable, year, total int) [][]Date {
 	}
 	return periods
 }
-func (c ruleContext) getMultiDayHoliday(table dateTable, year, total int) [][]Date {
-	return multiDay(table, year, total)
-}
+
 func convertPeriods(name string, year int, period []Date, kind Type, suffix, prefix string, includeEve bool) []Holiday {
 	items := []Holiday{}
 	if includeEve && len(period) > 0 {
@@ -289,11 +287,4 @@ func intRange(from, to int) []int {
 		items[i] = from + i
 	}
 	return items
-}
-func coalesce[T comparable](value, fallback T) T {
-	var zero T
-	if value == zero {
-		return fallback
-	}
-	return value
 }

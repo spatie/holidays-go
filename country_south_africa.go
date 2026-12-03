@@ -34,9 +34,7 @@ func (c southAfricaRules) allHolidays(year int) []Holiday {
 	return concat(result, c.variableHolidays(year))
 }
 func (c southAfricaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Good Friday", (easter).subDays(2), National, ""),
 		makeHoliday("Family Day", (easter).addDay(), National, "")}
 }

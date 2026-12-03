@@ -106,9 +106,7 @@ func (c newZealandRules) sovereignBirthdayKey(year int) string {
 	}()
 }
 func (c newZealandRules) calculateMatariki(year int) Date {
-	var matarikiDates map[int]string
-
-	matarikiDates = map[int]string{2022: "2022-06-24",
+	var matarikiDates map[int]string = map[int]string{2022: "2022-06-24",
 		2023: "2023-07-14",
 		2024: "2024-06-28",
 		2025: "2025-06-20",

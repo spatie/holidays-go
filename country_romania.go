@@ -22,9 +22,7 @@ func (c romaniaRules) allHolidays(year int) []Holiday {
 		makeHoliday("A doua zi de Crăciun", parseRuleDate(fmt.Sprint(year, "-12-26")), National, "")}, c.variableHolidays(year))
 }
 func (c romaniaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.orthodoxEaster(year)
+	var easter Date = c.orthodoxEaster(year)
 	return []Holiday{makeHoliday("Vinerea Mare", (easter).subDays(2), National, ""),
 		makeHoliday("Paștele", easter, National, ""),
 		makeHoliday("A doua zi de Paște", (easter).addDay(), National, ""),

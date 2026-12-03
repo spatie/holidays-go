@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.1 - 2026-12-03
+
+- Preserve the original panic value when an unexpected built-in calculation panic occurs.
+- Remove unused translated helpers and simplify declarations without changing holiday results.
+- Document staticcheck alongside the existing race tests and vet checks.
+
 ## v0.1.0 - 2026-12-02
 
 - Initial Go port of Spatie Holidays, with all 105 PHP registry codes, regional calendars and translations.

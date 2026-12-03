@@ -237,19 +237,8 @@ func (c beninRules) traditionalReligionsHolidays(year int) []Holiday {
 	return []Holiday{}
 }
 func (c beninRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return concat([]Holiday{makeHoliday("Lundi de Pâques", (easter).addDays(1), National, ""),
 		makeHoliday("Jour de l’Ascension", (easter).addDays(39), National, ""),
 		makeHoliday("Lundi de Pentecôte", (easter).addDays(50), National, "")}, c.getIslamicHolidays(year, beninProphetMohammedBirthday, "Jour du Maouloud", 1), c.getIslamicHolidays(year, beninEidAlFitr, "Fête de Ramadan", 1), c.getIslamicHolidays(year, beninEidAlAdha, "Fête de la Tabaski", 1))
-}
-func (c beninRules) prepareHolidays(holiday Date, day int, label string, filterYear int, prefix string) []Holiday {
-	var holidays []Holiday
-
-	holidays = []Holiday{}
-	for _, rangeValue := range intRange(1, day) {
-		holidays = append(holidays, makeHoliday(fmt.Sprint(prefix, label, " - Jour ", rangeValue), (holiday).addDays((rangeValue-1)), National, ""))
-	}
-	return filterSlice(holidays, func(holiday Holiday) bool { return ((holiday.Date).Year() == filterYear) })
 }

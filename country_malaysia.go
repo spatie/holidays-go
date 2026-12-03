@@ -6,22 +6,6 @@ import (
 
 type malaysiaRules struct{ ruleContext }
 
-var malaysiaREGIONS = []string{"jhr",
-	"kdh",
-	"ktn",
-	"kul",
-	"lbn",
-	"mlk",
-	"nsn",
-	"phg",
-	"png",
-	"prk",
-	"pls",
-	"pjy",
-	"sbh",
-	"swk",
-	"sgr",
-	"trg"}
 var malaysiahariWesak = dateTable{2020: []string{"05-07"},
 	2021: []string{"05-26"},
 	2022: []string{"05-15"},
@@ -44,14 +28,6 @@ var malaysiahariDeepavali = dateTable{2020: []string{"11-14"},
 	2025: []string{"10-20"},
 	2026: []string{"11-08"}}
 
-func (c malaysiaRules) eidAlFitrDates() dateTable {
-
-	return dateTable{}
-}
-func (c malaysiaRules) eidAlAdhaDates() dateTable {
-
-	return dateTable{}
-}
 func (c malaysiaRules) allHolidays(year int) []Holiday {
 
 	return concat([]Holiday{makeHoliday("Hari Pekerja", parseRuleDate(fmt.Sprint(year, "-05-01")), National, ""),
@@ -110,9 +86,7 @@ func (c malaysiaRules) regionHolidays(year int) []Holiday {
 	return c.holidaysByRegion(year)
 }
 func (c malaysiaRules) holidaysByRegion(year int) []Holiday {
-	var holidays []Holiday
-
-	holidays = func() []Holiday {
+	var holidays []Holiday = func() []Holiday {
 		switch c.region {
 		case "jhr":
 			return c.regionJohor(year)
@@ -594,9 +568,7 @@ func (c malaysiaRules) pestaKaamatan(year int) Date {
 	return ruleDate(year, 5, 30)
 }
 func (c malaysiaRules) goodFriday(year int) Date {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return (easter).subDays(2)
 }
 func (c malaysiaRules) hariKeputeraanYDP(year int) Date {
@@ -611,9 +583,7 @@ func (c malaysiaRules) hariKeputeraanYDP(year int) Date {
 	}()
 }
 func (c malaysiaRules) hariWesak(year int) Date {
-	var date string
-
-	date = optionalTableValue(malaysiahariWesak, year)
+	var date string = optionalTableValue(malaysiahariWesak, year)
 	return func() Date {
 		if (date) != "" {
 			return parseRuleDate(fmt.Sprint(year, "-", date))
@@ -622,9 +592,7 @@ func (c malaysiaRules) hariWesak(year int) Date {
 	}()
 }
 func (c malaysiaRules) hariThaipusam(year int) Date {
-	var date string
-
-	date = optionalTableValue(malaysiahariThaipusam, year)
+	var date string = optionalTableValue(malaysiahariThaipusam, year)
 	return func() Date {
 		if (date) != "" {
 			return parseRuleDate(fmt.Sprint(year, "-", date))
@@ -633,9 +601,7 @@ func (c malaysiaRules) hariThaipusam(year int) Date {
 	}()
 }
 func (c malaysiaRules) hariDeepavali(year int) Date {
-	var date string
-
-	date = optionalTableValue(malaysiahariDeepavali, year)
+	var date string = optionalTableValue(malaysiahariDeepavali, year)
 	return func() Date {
 		if (date) != "" {
 			return parseRuleDate(fmt.Sprint(year, "-", date))

@@ -28,9 +28,7 @@ func (c nicaraguaRules) holidaysIntroducedIn2026(year int) []Holiday {
 		makeHoliday("Día de Carlos Fonseca Amador", parseRuleDate(fmt.Sprint(year, "-11-08")), National, "")}
 }
 func (c nicaraguaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Jueves santo", (easter).subDays(3), National, ""),
 		makeHoliday("Viernes santo", (easter).subDays(2), National, "")}
 }

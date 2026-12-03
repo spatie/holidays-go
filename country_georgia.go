@@ -24,9 +24,7 @@ func (c georgiaRules) allHolidays(year int) []Holiday {
 		makeHoliday("გიორგობა", parseRuleDate(fmt.Sprint(year, "-11-23")), National, "")}, c.variableHolidays(year))
 }
 func (c georgiaRules) variableHolidays(year int) []Holiday {
-	var orthodoxEaster Date
-
-	orthodoxEaster = c.orthodoxEaster(year)
+	var orthodoxEaster Date = c.orthodoxEaster(year)
 	return []Holiday{makeHoliday("აღდგომა", orthodoxEaster, National, ""),
 		makeHoliday("წითელი პარასკევი", (orthodoxEaster).subDays(2), National, ""),
 		makeHoliday("დიდი შაბათი", (orthodoxEaster).subDay(), National, ""),

@@ -11,9 +11,7 @@ func (c ecuadorRules) allHolidays(year int) []Holiday {
 	return concat([]Holiday{makeHoliday("New Year's Day", parseRuleDate(fmt.Sprint(year, "-01-01")), National, "")}, c.variableHolidays(year))
 }
 func (c ecuadorRules) nearestDay(year int, month int, day int) Date {
-	var date Date
-
-	date = ruleDate(year, month, day)
+	var date Date = ruleDate(year, month, day)
 	if (date).is("Tuesday") || (date).is("Saturday") {
 		return (date).subDay()
 	}

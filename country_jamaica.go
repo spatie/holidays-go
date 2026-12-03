@@ -42,18 +42,14 @@ func (c jamaicaRules) fixedHolidays(year int) []Holiday {
 	return result
 }
 func (c jamaicaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Ash Wednesday", (easter).subDays(46), National, ""),
 		makeHoliday("Good Friday", (easter).subDays(2), National, ""),
 		makeHoliday("Easter Monday", (easter).addDay(), National, ""),
 		makeHoliday("National Heroes Day", parseRuleDate(fmt.Sprint("third monday of October ", year)), National, "")}
 }
 func (c jamaicaRules) observed(name string, date Date, year int) Date {
-	var holiday Date
-
-	holiday = date
+	var holiday Date = date
 	if (name == "Labour Day") && (holiday).isSaturday() {
 		return (holiday).next("monday")
 	}

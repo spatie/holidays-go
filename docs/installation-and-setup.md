@@ -6,7 +6,7 @@ weight: 2
 You can install the package using Go modules:
 
 ```sh
-go get github.com/spatie/holidays-go@v0.1.0
+go get github.com/spatie/holidays-go@v0.1.1
 ```
 
 This package requires Go 1.27 or newer.

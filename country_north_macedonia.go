@@ -19,8 +19,6 @@ func (c northMacedoniaRules) allHolidays(year int) []Holiday {
 		makeHoliday("Св. Климент Охридски", parseRuleDate(fmt.Sprint(year, "-12-08")), National, "")}, c.variableHolidays(year))
 }
 func (c northMacedoniaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.orthodoxEaster(year)
+	var easter Date = c.orthodoxEaster(year)
 	return []Holiday{makeHoliday("Велигден, вториот ден на Велигден според православниот календар", (easter).addDay(), National, "")}
 }

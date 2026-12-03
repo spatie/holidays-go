@@ -22,9 +22,7 @@ func (c lithuaniaRules) allHolidays(year int) []Holiday {
 		makeHoliday("Šv. Kalėdų antroji diena", parseRuleDate(fmt.Sprint(year, "-12-26")), National, "")}, c.variableHolidays(year))
 }
 func (c lithuaniaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Velykos", easter, National, ""),
 		makeHoliday("Velykų antroji diena", (easter).addDay(), National, "")}
 }

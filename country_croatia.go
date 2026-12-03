@@ -21,9 +21,7 @@ func (c croatiaRules) allHolidays(year int) []Holiday {
 		makeHoliday("Sveti Stjepan", parseRuleDate(fmt.Sprint(year, "-12-26")), National, "")}, c.variableHolidays(year))
 }
 func (c croatiaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Uskrs", easter, National, ""),
 		makeHoliday("Uskrsni ponedjeljak", (easter).addDay(), National, ""),
 		makeHoliday("Tijelovo", (easter).addDays(60), National, "")}

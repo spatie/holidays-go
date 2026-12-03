@@ -43,11 +43,11 @@ func (c northernIrelandRules) observedHolidays(year int) []Holiday {
 	return result
 }
 func (c northernIrelandRules) variableHolidays(year int) []Holiday {
-	return (walesRules{c.ruleContext}).variableHolidays(year)
+	return (walesRules(c)).variableHolidays(year)
 }
 func (c northernIrelandRules) earlyMayBankHoliday(year int) []Holiday {
-	return (walesRules{c.ruleContext}).earlyMayBankHoliday(year)
+	return (walesRules(c)).earlyMayBankHoliday(year)
 }
 func (c northernIrelandRules) oneOffHolidays(year int) []Holiday {
-	return (walesRules{c.ruleContext}).oneOffHolidays(year)
+	return (walesRules(c)).oneOffHolidays(year)
 }

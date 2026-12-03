@@ -45,9 +45,7 @@ func (c scotlandRules) observedHolidays(year int) []Holiday {
 	return result
 }
 func (c scotlandRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Good Friday", (easter).subDays(2), National, ""),
 		makeHoliday("Spring bank holiday", parseRuleDate(fmt.Sprint("last monday of may ", year)), National, ""),
 		makeHoliday("Summer bank holiday", parseRuleDate(fmt.Sprint("first monday of august ", year)), National, "")}
@@ -71,8 +69,8 @@ func (c scotlandRules) secondOfJanuary(year int) Date {
 	}()
 }
 func (c scotlandRules) earlyMayBankHoliday(year int) []Holiday {
-	return (walesRules{c.ruleContext}).earlyMayBankHoliday(year)
+	return (walesRules(c)).earlyMayBankHoliday(year)
 }
 func (c scotlandRules) oneOffHolidays(year int) []Holiday {
-	return (walesRules{c.ruleContext}).oneOffHolidays(year)
+	return (walesRules(c)).oneOffHolidays(year)
 }

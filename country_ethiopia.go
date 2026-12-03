@@ -22,16 +22,12 @@ func (c ethiopiaRules) fixedHolidays(year int) []Holiday {
 		makeHoliday("Derg Downfall Day", parseRuleDate(fmt.Sprint(year, "-05-28")), National, "")}
 }
 func (c ethiopiaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.orthodoxEaster(year)
+	var easter Date = c.orthodoxEaster(year)
 	return concat([]Holiday{makeHoliday("Siklet", (easter).subDays(2), National, ""),
 		makeHoliday("Fasika", easter, National, "")}, c.islamicHolidays(year))
 }
 func (c ethiopiaRules) meskeremDate(year int, day int) Date {
-	var leapShift int
-
-	leapShift = func() int {
+	var leapShift int = func() int {
 		if (c.createDate("Y-m-d", fmt.Sprint((year+1), "-01-01"))).isLeapYear() {
 			return 1
 		}

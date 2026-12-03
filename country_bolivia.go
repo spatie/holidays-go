@@ -17,9 +17,7 @@ func (c boliviaRules) allHolidays(year int) []Holiday {
 		makeHoliday("Navidad", parseRuleDate(fmt.Sprint(year, "-12-25")), National, "")}, c.variableHolidays(year))
 }
 func (c boliviaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Lunes de Carnaval", ((easter).subWeeks(6)).subDays(6), National, ""),
 		makeHoliday("Martes de Carnaval", ((easter).subWeeks(6)).subDays(5), National, ""),
 		makeHoliday("Viernes Santo", (easter).subDays(2), National, ""),

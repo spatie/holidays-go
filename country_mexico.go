@@ -37,9 +37,7 @@ func (c mexicoRules) variableHolidays(year int) []Holiday {
 	return holidays
 }
 func (c mexicoRules) governmentChangeDate(year int) Date {
-	var baseYear int
-
-	baseYear = 1946
+	var baseYear int = 1946
 	if ((year - baseYear) % 6) == 0 {
 		return ruleDate(year, 10, 1).subDay()
 	}

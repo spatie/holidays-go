@@ -15,9 +15,7 @@ func (c indonesiaRules) allHolidays(year int) []Holiday {
 		makeHoliday("Hari Raya Natal", parseRuleDate(fmt.Sprint(year, "-12-25")), National, "")}, c.variableHolidays(year))
 }
 func (c indonesiaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Tahun Baru Imlek", c.chineseToGregorianDate("01-01", year), National, ""),
 		makeHoliday("Jumat Agung", (easter).subDays(2), National, ""),
 		makeHoliday("Hari Paskah", easter, National, ""),

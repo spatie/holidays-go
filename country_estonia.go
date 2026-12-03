@@ -19,9 +19,7 @@ func (c estoniaRules) allHolidays(year int) []Holiday {
 		makeHoliday("Teine jõulupüha", parseRuleDate(fmt.Sprint(year, "-12-26")), National, "")}, c.variableHolidays(year))
 }
 func (c estoniaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Suur reede", (easter).subDays(2), National, ""),
 		makeHoliday("Ülestõusmispühade 1. püha", easter, National, ""),
 		makeHoliday("Nelipühade 1. püha", (easter).addDays(49), National, "")}

@@ -20,9 +20,7 @@ func (c venezuelaRules) allHolidays(year int) []Holiday {
 		makeHoliday("Día de Fin de Año", parseRuleDate(fmt.Sprint(year, "-12-31")), National, "")}, c.variableHolidays(year))
 }
 func (c venezuelaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Lunes de Carnaval", (easter).subDays(48), National, ""),
 		makeHoliday("Martes de Carnaval", (easter).subDays(47), National, ""),
 		makeHoliday("Jueves Santo", (easter).subDays(3), National, ""),

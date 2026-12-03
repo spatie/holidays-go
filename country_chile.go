@@ -26,9 +26,3 @@ func (c chileRules) allHolidays(year int) []Holiday {
 		makeHoliday("Inmaculada Concepción", parseRuleDate(fmt.Sprint(year, "-12-08")), National, ""),
 		makeHoliday("Navidad", parseRuleDate(fmt.Sprint(year, "-12-25")), National, "")}
 }
-func (c chileRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
-	return []Holiday{makeHoliday("Día de la Reforma", (easter).subDays(2), National, "")}
-}

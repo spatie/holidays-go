@@ -19,9 +19,7 @@ func (c spainRules) allHolidays(year int) []Holiday {
 		makeHoliday("Navidad", parseRuleDate(fmt.Sprint(year, "-12-25")), National, "")}, c.variableHolidays(year), c.regionHolidays(year))
 }
 func (c spainRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Viernes Santo", (easter).subDays(2), National, "")}
 }
 func (c spainRules) regionHolidays2022(year int) map[string]Date {

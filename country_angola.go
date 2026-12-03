@@ -19,9 +19,7 @@ func (c angolaRules) allHolidays(year int) []Holiday {
 		makeHoliday("Dia do Natal", parseRuleDate(fmt.Sprint(year, "-12-25")), National, "")}, c.variableHolidays(year))
 }
 func (c angolaRules) variableHolidays(year int) []Holiday {
-	var easter Date
-
-	easter = c.easter(year)
+	var easter Date = c.easter(year)
 	return []Holiday{makeHoliday("Carnaval", (easter).subDays(47), National, ""),
 		makeHoliday("Sexta Feira Santa", (easter).subDays(2), National, ""),
 		makeHoliday("Páscoa", easter, National, "")}

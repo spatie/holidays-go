@@ -6,10 +6,6 @@ import (
 
 type bosniaAndHerzegovinaRules struct{ ruleContext }
 
-var bosniaAndHerzegovinaREGIONS = []string{"ba-rs",
-	"ba-fbih",
-	"ba-bd"}
-
 func (c bosniaAndHerzegovinaRules) allHolidays(year int) []Holiday {
 
 	return concat([]Holiday{makeHoliday("Nova godina - prvi dan", parseRuleDate(fmt.Sprint(year, "-01-01")), National, ""),
@@ -38,30 +34,4 @@ func (c bosniaAndHerzegovinaRules) regionHolidays(year int) []Holiday {
 			return []Holiday{}
 		}
 	}()
-}
-func (c bosniaAndHerzegovinaRules) variableHolidays(year int) []Holiday {
-	var orthodoxEaster Date
-
-	var orthodoxGoodFriday Date
-
-	var orthodoxEasterMonday Date
-
-	var easter Date
-
-	var goodFriday Date
-
-	var easterMonday Date
-
-	orthodoxEaster = c.orthodoxEaster(year)
-	orthodoxGoodFriday = (orthodoxEaster).subDays(2)
-	orthodoxEasterMonday = (orthodoxEaster).addDay()
-	easter = c.easter(year)
-	goodFriday = (easter).subDays(2)
-	easterMonday = (easter).addDay()
-	return []Holiday{makeHoliday("Vaskrs (za pravoslavce)", orthodoxEaster, National, ""),
-		makeHoliday("Vaskršnji ponedjeljak (za pravoslavce)", orthodoxEasterMonday, National, ""),
-		makeHoliday("Veliki petak (za pravoslavce)", orthodoxGoodFriday, National, ""),
-		makeHoliday("Vaskrs (za rimokatolike)", easter, National, ""),
-		makeHoliday("Vaskršnji ponedjeljak (za rimokatolike)", easterMonday, National, ""),
-		makeHoliday("Veliki petak (za rimokatolike)", goodFriday, National, "")}
 }
