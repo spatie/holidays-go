@@ -3,7 +3,7 @@ title: Usage
 weight: 3
 ---
 
-You can get all holidays for a country by using the `Get` method. It returns a slice of `Holiday` values sorted by date.
+You can get all holidays for a country in one call with `holidays.Get`. It returns a slice of `Holiday` values sorted by date.
 
 ```go
 import (
@@ -12,11 +12,7 @@ import (
 )
 
 func showHolidays() error {
-	calendar, err := holidays.For("be", 2024)
-	if err != nil {
-		return err
-	}
-	items, err := calendar.Get()
+	items, err := holidays.Get("be", 2024)
 	if err != nil {
 		return err
 	}
@@ -28,7 +24,19 @@ func showHolidays() error {
 }
 ```
 
-Pass a case-insensitive country code to `For`, or a custom `Provider` to `New`. Use `ForCurrentYear("be")` for the current local year. For Greece, use the ISO code `gr`. The EU abbreviation `el` remains supported as an alias.
+Pass a case-insensitive country code to `Get`. Configuration callbacks can set `Locale`, `Region`, `Types` and `Provider`. A custom `Provider` replaces the country code and receives the requested year. For example, a localized regional query needs no intermediate calendar:
+
+```go
+func regionalHolidays() ([]holidays.Holiday, error) {
+	return holidays.Get("de", 2024, func(c *holidays.Config) {
+		c.Locale = "en"
+		c.Region = "DE-BW"
+		c.Types = []holidays.Type{holidays.Regional}
+	})
+}
+```
+
+Use `For` or `New` when you need a reusable calendar, a decorated provider or queries other than `Get`. Use `ForCurrentYear("be")` for the current local year. For Greece, use the ISO code `gr`. The EU abbreviation `el` remains supported as an alias.
 
 The short query snippets below belong inside your own function with a configured `calendar`. Check each returned error before using its result.
 
@@ -43,11 +51,7 @@ encoded, err := json.Marshal(items[0])
 
 ```go
 func holidaysForYear(year int) ([]holidays.Holiday, error) {
-	calendar, err := holidays.For("be", year)
-	if err != nil {
-		return nil, err
-	}
-	return calendar.Get()
+	return holidays.Get("be", year)
 }
 ```
 

@@ -12,11 +12,7 @@ import (
 )
 
 func showHolidays() error {
-	calendar, err := holidays.For("be", 2024)
-	if err != nil {
-		return err
-	}
-	items, err := calendar.Get()
+	items, err := holidays.Get("be", 2024)
 	if err != nil {
 		return err
 	}

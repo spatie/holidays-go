@@ -69,6 +69,39 @@ type Calendar struct {
 	region   string
 }
 
+// Config customizes a one-call Get query. A non-nil Provider replaces the
+// country selected by code. Empty Types includes every holiday type.
+type Config struct {
+	Locale   string
+	Region   string
+	Types    []Type
+	Provider Provider
+}
+
+// Get selects a country and returns its date-sorted holidays for year.
+// Use For or New to reuse a calendar for other queries.
+func Get(code string, year int, configure ...func(*Config)) ([]Holiday, error) {
+	var config Config
+	for _, change := range configure {
+		change(&config)
+	}
+	var calendar Calendar
+	var err error
+	if config.Provider != nil {
+		calendar, err = New(config.Provider, year)
+	} else {
+		calendar, err = For(code, year)
+	}
+	if err != nil {
+		return nil, err
+	}
+	calendar, err = calendar.Locale(config.Locale).Region(config.Region)
+	if err != nil {
+		return nil, err
+	}
+	return calendar.Get(config.Types...)
+}
+
 // For selects a country using a case-insensitive code and an explicit year.
 func For(code string, year int) (Calendar, error) {
 	code = strings.ToLower(code)

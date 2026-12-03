@@ -13,6 +13,59 @@ import (
 	"github.com/spatie/holidays-go"
 )
 
+func TestGet(t *testing.T) {
+	items, err := holidays.Get("BE", 2024)
+	if err != nil || len(items) != 10 || items[0].Name != "Nieuwjaar" || items[0].Date.String() != "2024-01-01" {
+		t.Fatalf("holidays = %v, %v", items, err)
+	}
+	items, err = holidays.Get("be", 2024, func(c *holidays.Config) { c.Locale = "fr" })
+	if err != nil || len(items) != 10 || items[0].Name != "Jour de l'An" {
+		t.Fatalf("translated = %v, %v", items, err)
+	}
+	items, err = holidays.Get("de", 2024, func(c *holidays.Config) { c.Region = "DE-BW" }, func(c *holidays.Config) { c.Types = []holidays.Type{holidays.Regional} })
+	if err != nil || len(items) != 3 {
+		t.Fatalf("regional = %v, %v", items, err)
+	}
+	for _, item := range items {
+		if item.Region == nil || *item.Region != "DE-BW" || item.Type != holidays.Regional {
+			t.Fatalf("regional holiday = %+v", item)
+		}
+	}
+	for _, test := range []struct {
+		code string
+		year int
+		want error
+	}{
+		{"unknown", 2024, holidays.ErrInvalidCountry},
+		{"be", 0, holidays.ErrUnsupportedYear},
+		{"sa", 2019, holidays.ErrUnsupportedYear},
+	} {
+		if items, err := holidays.Get(test.code, test.year); items != nil || !errors.Is(err, test.want) {
+			t.Fatalf("%s/%d = %v, %v", test.code, test.year, items, err)
+		}
+	}
+	if _, err := holidays.Get("de", 2024, func(c *holidays.Config) { c.Region = "invalid" }); !errors.Is(err, holidays.ErrInvalidRegion) {
+		t.Fatal(err)
+	}
+	provider := holidays.ProviderFunc(func(year int) ([]holidays.Holiday, error) {
+		return []holidays.Holiday{
+			{Name: "Later", Date: holidays.DateFrom(time.Date(year, 7, 3, 0, 0, 0, 0, time.UTC)), Type: holidays.Bank},
+			{Name: "Earlier", Date: holidays.DateFrom(time.Date(year, 3, 2, 0, 0, 0, 0, time.UTC))},
+		}, nil
+	})
+	items, err = holidays.Get("custom", 2025, func(c *holidays.Config) { c.Provider = provider })
+	if err != nil || len(items) != 2 || items[0].Name != "Earlier" || items[1].Date.String() != "2025-07-03" {
+		t.Fatalf("custom provider = %v, %v", items, err)
+	}
+	want := errors.New("provider failed")
+	_, err = holidays.Get("custom", 2025, func(c *holidays.Config) {
+		c.Provider = holidays.ProviderFunc(func(int) ([]holidays.Holiday, error) { return nil, want })
+	})
+	if !errors.Is(err, want) {
+		t.Fatalf("provider error = %v", err)
+	}
+}
+
 func date(t *testing.T, input string) holidays.Date {
 	t.Helper()
 	d, err := holidays.ParseDate(input)

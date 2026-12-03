@@ -8,12 +8,7 @@ This package can calculate public holidays for a country.
 
 ```go
 func showHolidays() error {
-	calendar, err := holidays.For("be", 2024)
-	if err != nil {
-		return err
-	}
-
-	items, err := calendar.Get()
+	items, err := holidays.Get("be", 2024)
 	if err != nil {
 		return err
 	}
@@ -38,7 +33,7 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 You can install the package using Go modules:
 
 ```sh
-go get github.com/spatie/holidays-go@v0.1.1
+go get github.com/spatie/holidays-go@v0.1.2
 ```
 
 This package requires Go 1.27 or newer. It has no runtime dependencies on PHP, ICU, CGO or a web service.
@@ -57,27 +52,20 @@ Saudi Arabia supports 2020–2037 and statutory private-sector holidays. Taiwan 
 import "github.com/spatie/holidays-go"
 
 func frenchHolidays() ([]holidays.Holiday, error) {
-	calendar, err := holidays.For("be", 2024)
-	if err != nil {
-		return nil, err
-	}
-	return calendar.Locale("fr").Get()
+	return holidays.Get("be", 2024, func(c *holidays.Config) {
+		c.Locale = "fr"
+	})
 }
 ```
 
-`Get` returns a date-sorted `[]holidays.Holiday`. Every holiday has a `Name`, date-only `Date`, `Type` and optional `Region`. Configuration methods return copies, so configuring one calendar does not change another.
+`Get` returns a date-sorted `[]holidays.Holiday`. Every holiday has a `Name`, date-only `Date`, `Type` and optional `Region`. Its callbacks can set `Locale`, `Region`, `Types` and a custom `Provider`. When `Provider` is set, the country code is ignored. Keep `For` or `New` for reusable calendars and other queries. Calendar configuration methods return copies, so configuring one calendar does not change another.
 
 ```go
 func regionalHolidays() ([]holidays.Holiday, error) {
-	calendar, err := holidays.For("de", 2024)
-	if err != nil {
-		return nil, err
-	}
-	calendar, err = calendar.Region("DE-BW")
-	if err != nil {
-		return nil, err
-	}
-	return calendar.Get(holidays.Regional)
+	return holidays.Get("de", 2024, func(c *holidays.Config) {
+		c.Region = "DE-BW"
+		c.Types = []holidays.Type{holidays.Regional}
+	})
 }
 ```
 

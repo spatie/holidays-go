@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.2 - 2026-12-03
+
+- Add `Get(code, year, configure...)` for one-call holiday queries with locale, region, type filters and custom providers.
+- Keep reusable calendars and their existing queries unchanged.
+- Simplify the getting-started examples.
+
 ## v0.1.1 - 2026-12-03
 
 - Preserve the original panic value when an unexpected built-in calculation panic occurs.
