@@ -7,19 +7,22 @@
 This package can calculate public holidays for a country.
 
 ```go
-calendar, err := holidays.For("be", 2024)
-if err != nil {
-    return err
-}
+func showHolidays() error {
+	calendar, err := holidays.For("be", 2024)
+	if err != nil {
+		return err
+	}
 
-items, err := calendar.Get()
-if err != nil {
-    return err
-}
+	items, err := calendar.Get()
+	if err != nil {
+		return err
+	}
 
-fmt.Println(items[0].Name) // Nieuwjaar
-fmt.Println(items[0].Date) // 2024-01-01
-fmt.Println(items[0].Type) // national
+	fmt.Println(items[0].Name) // Nieuwjaar
+	fmt.Println(items[0].Date) // 2024-01-01
+	fmt.Println(items[0].Type) // national
+	return nil
+}
 ```
 
 ## Support us
@@ -53,35 +56,29 @@ Saudi Arabia supports 2020–2037 and statutory private-sector holidays. Taiwan 
 ```go
 import "github.com/spatie/holidays-go"
 
-calendar, err := holidays.For("be", 2024)
-if err != nil {
-    return err
+func frenchHolidays() ([]holidays.Holiday, error) {
+	calendar, err := holidays.For("be", 2024)
+	if err != nil {
+		return nil, err
+	}
+	return calendar.Locale("fr").Get()
 }
-
-items, err := calendar.Locale("fr").Get()
-if err != nil {
-    return err
-}
-
-fmt.Println(items[0].Name) // Jour de l'An
 ```
 
 `Get` returns a date-sorted `[]holidays.Holiday`. Every holiday has a `Name`, date-only `Date`, `Type` and optional `Region`. Configuration methods return copies, so configuring one calendar does not change another.
 
 ```go
-calendar, err := holidays.For("de", 2024)
-if err != nil {
-    return err
+func regionalHolidays() ([]holidays.Holiday, error) {
+	calendar, err := holidays.For("de", 2024)
+	if err != nil {
+		return nil, err
+	}
+	calendar, err = calendar.Region("DE-BW")
+	if err != nil {
+		return nil, err
+	}
+	return calendar.Get(holidays.Regional)
 }
-calendar, err = calendar.Region("DE-BW")
-if err != nil {
-    return err
-}
-
-items, err := calendar.Get(holidays.Regional)
-items, err = calendar.InRange("2024-12", "2025-01")
-items, err = calendar.Upcoming(3)
-weekends, err := calendar.LongWeekends(4)
 ```
 
 See [usage](docs/usage.md) for inclusive ranges, translations, regional holidays, date queries, upcoming holidays, long weekends, JSON and error handling. The [website documentation](https://spatie.be/docs/holidays-go/v1/introduction) uses `main` as `v1`, independently of Go's `v0.1.x` release series.

@@ -10,19 +10,24 @@ This is a community driven package. If you find any errors, please create a pull
 Implement `Provider.Holidays(year int) ([]Holiday, error)`. `ProviderFunc` adapts a function when you do not need a struct:
 
 ```go
-provider := holidays.ProviderFunc(func(year int) ([]holidays.Holiday, error) {
-    newYear, err := holidays.NewDate(year, time.January, 1)
-    if err != nil {
-        return nil, err
-    }
-    return []holidays.Holiday{
-        {Name: "New Year's Day", Date: newYear, Type: holidays.National},
-        {Name: "Easter Monday", Date: holidays.Easter(year).AddDays(1), Type: holidays.Religious},
-    }, nil
-})
+func customHolidays() ([]holidays.Holiday, error) {
+	provider := holidays.ProviderFunc(func(year int) ([]holidays.Holiday, error) {
+		newYear, err := holidays.NewDate(year, time.January, 1)
+		if err != nil {
+			return nil, err
+		}
+		return []holidays.Holiday{
+			{Name: "New Year's Day", Date: newYear, Type: holidays.National},
+			{Name: "Easter Monday", Date: holidays.Easter(year).AddDays(1), Type: holidays.Religious},
+		}, nil
+	})
 
-calendar, err := holidays.New(provider, 2024)
-items, err := calendar.Get()
+	calendar, err := holidays.New(provider, 2024)
+	if err != nil {
+		return nil, err
+	}
+	return calendar.Get()
+}
 ```
 
 Omitting `Type` defaults it to `National`. Results are cloned and sorted. Your provider receives the requested year for every query, including cross-year ranges, upcoming holidays and individual date checks.
@@ -34,22 +39,24 @@ Use `Easter(year)` for Western Easter and `OrthodoxEaster(year)` for Orthodox Ea
 Applications pass custom providers to `New`. No global registration is needed. A provider can wrap an existing calendar, which itself implements `Provider`:
 
 ```go
-belgium, err := holidays.For("be", 2024)
-if err != nil {
-    return err
+func companyCalendar() (holidays.Calendar, error) {
+	belgium, err := holidays.For("be", 2024)
+	if err != nil {
+		return holidays.Calendar{}, err
+	}
+	provider := holidays.ProviderFunc(func(year int) ([]holidays.Holiday, error) {
+		items, err := belgium.Holidays(year)
+		if err != nil {
+			return nil, err
+		}
+		companyDay, err := holidays.NewDate(year, time.June, 12)
+		if err != nil {
+			return nil, err
+		}
+		return append(items, holidays.Holiday{Name: "Company day", Date: companyDay}), nil
+	})
+	return holidays.New(provider, 2024)
 }
-provider := holidays.ProviderFunc(func(year int) ([]holidays.Holiday, error) {
-    items, err := belgium.Holidays(year)
-    if err != nil {
-        return nil, err
-    }
-    companyDay, err := holidays.NewDate(year, time.June, 12)
-    if err != nil {
-        return nil, err
-    }
-    return append(items, holidays.Holiday{Name: "Company day", Date: companyDay}), nil
-})
-calendar, err := holidays.New(provider, 2024)
 ```
 
 For a contribution to the built-in registry, add a country rule file and an entry in `countries.go`. Add locale data to `translations.json` if needed. Country rules and lookup tables remain ordinary editable Go source.

@@ -6,23 +6,31 @@ weight: 3
 You can get all holidays for a country by using the `Get` method. It returns a slice of `Holiday` values sorted by date.
 
 ```go
-import "github.com/spatie/holidays-go"
+import (
+	"fmt"
+	"github.com/spatie/holidays-go"
+)
 
-calendar, err := holidays.For("be", 2024)
-if err != nil {
-    return err
-}
-items, err := calendar.Get()
-if err != nil {
-    return err
-}
+func showHolidays() error {
+	calendar, err := holidays.For("be", 2024)
+	if err != nil {
+		return err
+	}
+	items, err := calendar.Get()
+	if err != nil {
+		return err
+	}
 
-for _, holiday := range items {
-    fmt.Println(holiday.Name, holiday.Date, holiday.Type)
+	for _, holiday := range items {
+		fmt.Println(holiday.Name, holiday.Date, holiday.Type)
+	}
+	return nil
 }
 ```
 
 Pass a case-insensitive country code to `For`, or a custom `Provider` to `New`. Use `ForCurrentYear("be")` for the current local year. For Greece, use the ISO code `gr`. The EU abbreviation `el` remains supported as an alias.
+
+The short query snippets below belong inside your own function with a configured `calendar`. Check each returned error before using its result.
 
 `Holiday` supports JSON encoding:
 
@@ -34,8 +42,13 @@ encoded, err := json.Marshal(items[0])
 ### Getting holidays for a specific year
 
 ```go
-calendar, err := holidays.For("be", 2024)
-items, err := calendar.Get()
+func holidaysForYear(year int) ([]holidays.Holiday, error) {
+	calendar, err := holidays.For("be", year)
+	if err != nil {
+		return nil, err
+	}
+	return calendar.Get()
+}
 ```
 
 Years must be between 1 and 9999. Countries with lookup tables have narrower ranges and return `ErrUnsupportedYear` when they cannot calculate a year. `For` validates the code and Gregorian year, while `Get` calculates the country rules.
@@ -45,9 +58,9 @@ Years must be between 1 and 9999. Countries with lookup tables have narrower ran
 `InRange` returns all holidays between two dates, inclusive. Dates are swappable. Shorthand strings expand to the first day of the first bound and the last day of the second bound before swapping, matching PHP.
 
 ```go
-items, err := calendar.InRange("2024-01-01", "2024-12-31")
-items, err = calendar.InRange("2024", "2025")
-items, err = calendar.InRange("2024-06", "2025-05")
+func holidayRange(calendar holidays.Calendar) ([]holidays.Holiday, error) {
+	return calendar.InRange("2024-06", "2025-05")
+}
 ```
 
 Use `Between(from, to)` for two `Date` values. Invalid dates return `ErrInvalidDate`, rather than normalizing February 30 or parsing natural-language strings.
@@ -65,17 +78,18 @@ If no translation exists for the given locale or name, the original holiday name
 Some countries have region-specific holidays. Select a region using its exact, case-sensitive code:
 
 ```go
-germany, err := holidays.For("de", 2024)
-if err != nil {
-    return err
+func regionalHolidays() ([]holidays.Holiday, error) {
+	germany, err := holidays.For("de", 2024)
+	if err != nil {
+		return nil, err
+	}
+	badenWuerttemberg, err := germany.Region("DE-BW")
+	if err != nil {
+		return nil, err
+	}
+	fmt.Println(germany.Regions()) // [DE-BW DE-BY DE-BE ...]
+	return badenWuerttemberg.Get()
 }
-badenWuerttemberg, err := germany.Region("DE-BW")
-if err != nil {
-    return err
-}
-items, err := badenWuerttemberg.Get()
-
-fmt.Println(germany.Regions()) // [DE-BW DE-BY DE-BE ...]
 ```
 
 An invalid regional code returns `ErrInvalidRegion`. Calling `Region("")` restores the national calendar. Like PHP, countries without regional calendars ignore a region argument.
@@ -87,11 +101,13 @@ Countries that support regions are Australia, Bosnia and Herzegovina, Brazil, Fr
 ### Determining if a date is a holiday
 
 ```go
-day, err := holidays.ParseDate("2024-01-01")
-if err != nil {
-    return err
+func newYearsDay(calendar holidays.Calendar) (bool, error) {
+	day, err := holidays.ParseDate("2024-01-01")
+	if err != nil {
+		return false, err
+	}
+	return calendar.IsHoliday(day)
 }
-yes, err := calendar.IsHoliday(day)
 ```
 
 The query uses the date's year, not the year initially selected on the calendar. Construct civil dates with `ParseDate`, `NewDate(year, time.January, 1)` or `DateFrom(timeValue)`. `DateFrom` keeps the year, month and day in the time's own location, then discards its time of day and timezone.
@@ -107,8 +123,9 @@ Today and the current year use the local system clock. Use an explicit `Date` wi
 ### Getting upcoming holidays
 
 ```go
-items, err := calendar.Upcoming(3)
-items, err = calendar.UpcomingFrom(day, 3)
+func upcoming(calendar holidays.Calendar, day holidays.Date) ([]holidays.Holiday, error) {
+	return calendar.UpcomingFrom(day, 3)
+}
 ```
 
 These methods include holidays on the starting date and continue into subsequent years. Separate holidays sharing a date remain separate. A country calculation error is returned immediately, rather than skipping unsupported years. Count must be positive. If there are not enough holidays before year 10000, the result is `ErrInsufficientHolidays`.
@@ -116,13 +133,21 @@ These methods include holidays on the starting date and continue into subsequent
 ### Getting long weekends
 
 ```go
-germany, err := holidays.For("de", 2024)
-weekends, err := germany.LongWeekends(4)
-weekends, err = germany.LongWeekends(3)
+func showLongWeekends() error {
+	germany, err := holidays.For("de", 2024)
+	if err != nil {
+		return err
+	}
+	weekends, err := germany.LongWeekends(4)
+	if err != nil {
+		return err
+	}
 
-for _, weekend := range weekends {
-    fmt.Println(weekend.StartDate, weekend.EndDate, weekend.DayCount)
-    fmt.Println(weekend.Holidays)
+	for _, weekend := range weekends {
+		fmt.Println(weekend.StartDate, weekend.EndDate, weekend.DayCount)
+		fmt.Println(weekend.Holidays)
+	}
+	return nil
 }
 ```
 
@@ -149,8 +174,9 @@ holidays.Countries()    // sorted country codes, including el
 Available types are `National`, `Regional`, `Religious`, `Observed` and `Bank`. Pass one or more types to `Get`, `InRange` or `Between` to filter results:
 
 ```go
-items, err := calendar.Get(holidays.National, holidays.Observed)
-items, err = calendar.InRange("2024", "2025", holidays.Regional)
+func nationalAndObserved(calendar holidays.Calendar) ([]holidays.Holiday, error) {
+	return calendar.Get(holidays.National, holidays.Observed)
+}
 ```
 
 ### Errors and concurrency
